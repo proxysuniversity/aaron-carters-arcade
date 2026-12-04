@@ -1313,6 +1313,9 @@ body.arcade-always-show-info .tile-art img { filter:brightness(.78); }
       { title: "", image: "", googleDriveVideo: "", link: "", description: "", hide: true }, // Movie slot 18
       { title: "", image: "", googleDriveVideo: "", link: "", description: "", hide: true }, // Movie slot 19
       { title: "", image: "", googleDriveVideo: "", link: "", description: "", hide: true }, // Movie slot 20
+      { title: "Night of the Living Dead (1968)", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Night_of_the_Living_Dead_%281968%29_poster.jpg/400px-Night_of_the_Living_Dead_%281968%29_poster.jpg", link: "https://archive.org/details/night_of_the_living_dead", description: "A landmark independent horror film, available through the Internet Archive.", hide: false },
+      { title: "The General (1926)", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/The_General_%281926_film_poster%29.jpg/400px-The_General_%281926_film_poster%29.jpg", link: "https://archive.org/details/TheGeneral1926", description: "Buster Keaton's silent-era comedy adventure.", hide: false },
+      { title: "The Kid (1921)", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/The_Kid_%281921%29_poster.jpg/400px-The_Kid_%281921%29_poster.jpg", link: "https://archive.org/details/CharlieChaplinTheKid1921", description: "Charlie Chaplin's silent comedy-drama classic.", hide: false },
     ];
 
     // APPS. Add entries here using name/title, image, link, description, and hide.
@@ -1934,6 +1937,8 @@ renderFavorites();
         const section = document.getElementById(id);
         if (section) section.hidden = tab !== name;
       });
+      const noahLibrary = document.getElementById('noah-games-section');
+      if (noahLibrary) noahLibrary.hidden = name !== 'games';
       if (search) search.hidden = name === 'settings' || name === 'websites' || name === 'songs';
       buttons.forEach(button => {
         if (button.dataset.arcadeTab === name) button.setAttribute('aria-current', 'page');
