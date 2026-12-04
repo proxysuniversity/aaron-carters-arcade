@@ -15,9 +15,9 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <title>Aaron Carter's Arcade</title>
   <style>
-    .song-library{display:grid;gap:8px;margin-top:18px}.song-library-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #333;border-radius:10px;background:#151515}.song-library-row button{flex:0 0 auto}.song-now-playing{display:flex;flex-direction:column;gap:5px}.song-now-playing strong{font-size:20px}.song-now-playing span,.song-timeline{color:#aaa;font-size:12px}.song-controls{display:flex;gap:9px;justify-content:center;margin:18px 0}.song-timeline{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:10px;align-items:center}.song-timeline input{width:100%;accent-color:#ffc107}.song-player textarea{min-height:180px;overflow-y:auto;white-space:pre-wrap}.song-library-row.is-active{border-color:#ffc107}.song-library-row .song-track-name{min-width:0;overflow-wrap:anywhere}.arcade-intro{position:fixed;inset:0;z-index:2147483646;background:#000;display:grid;place-items:center;pointer-events:none;opacity:1;transition:opacity .32s ease}.arcade-intro img{width:min(76vw,560px);max-height:42vh;object-fit:contain;animation:christmasLogoZoom 11s cubic-bezier(.2,.75,.25,1) both}.arcade-intro.is-fading{opacity:0}.arcade-intro.is-finished{display:none}@keyframes christmasLogoZoom{0%{transform:scale(.18);opacity:0}12%{transform:scale(1.12);opacity:1}22%{transform:scale(1)}100%{transform:scale(1)}}
+    .song-library{display:grid;gap:8px;margin-top:18px}.song-library-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #333;border-radius:10px;background:#151515}.song-library-row button{flex:0 0 auto}.song-now-playing{display:flex;flex-direction:column;gap:5px}.song-now-playing strong{font-size:20px}.song-now-playing span,.song-timeline{color:#aaa;font-size:12px}.song-controls{display:flex;gap:9px;justify-content:center;margin:18px 0}.song-timeline{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:10px;align-items:center}.song-timeline input{width:100%;accent-color:#ffc107}.song-player textarea{min-height:180px;overflow-y:auto;white-space:pre-wrap}.song-library-row.is-active{border-color:#ffc107}.song-library-row .song-track-name{min-width:0;overflow-wrap:anywhere}.arcade-intro{position:fixed;inset:0;z-index:2147483648;background:#000;display:grid;place-items:center;pointer-events:none;opacity:1;transition:opacity .32s ease}.arcade-intro img{width:min(76vw,560px);max-height:42vh;object-fit:contain;transform:scale(.15);animation:christmasLogoZoom 11s cubic-bezier(.2,.75,.25,1) both}.arcade-intro.is-fading{opacity:0}.arcade-intro.is-finished{display:none}@keyframes christmasLogoZoom{0%{transform:scale(.15);opacity:0}35%{transform:scale(1.12);opacity:1}46%,100%{transform:scale(1);opacity:1}}
     .arcade-tilt{transform-style:preserve-3d;transition:transform .22s ease;will-change:transform}.arcade-tilt.is-held{transition:transform .08s linear}
-    @media(prefers-reduced-motion:reduce){.arcade-intro img{animation-duration:.01ms!important}.arcade-tilt{transition:none!important}}
+    @media(prefers-reduced-motion:reduce){.arcade-tilt{transition:none!important}}
     @font-face {
       font-family: "Quicksand Bold";
       src: url("Quicksand_Bold.otf") format("opentype");
@@ -607,7 +607,7 @@
       color: #000 !important; overflow: hidden !important; color-scheme: light !important;
     }
     #maintenanceScreen { display: none; }
-    html.maintenance-mode body > :not(#maintenanceScreen) { display: none !important; }
+    html.maintenance-mode body > :not(#maintenanceScreen):not(#arcade-intro) { display: none !important; }
     html.maintenance-mode #maintenanceScreen {
       display: flex !important; position: fixed !important; inset: 0 !important; z-index: 2147483647 !important;
       align-items: center !important; justify-content: center !important; width: 100vw !important; height: 100vh !important;
@@ -1431,16 +1431,19 @@ body.arcade-always-show-info .tile-art img { filter:brightness(.78); }
     const intro = $('arcade-intro'), introSound = $('christmas-intro-sfx');
     if (intro) {
       const finishIntro = () => { intro.classList.add('is-fading'); window.setTimeout(() => intro.classList.add('is-finished'), 340); };
-      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduced) finishIntro();
-      else {
-        introSound?.play().catch(() => {
-          const startSound = () => introSound.play().catch(() => {});
-          window.addEventListener('pointerdown', startSound, {once:true});
-          window.addEventListener('keydown', startSound, {once:true});
-        });
-        window.setTimeout(finishIntro, 11000);
+      if (introSound) {
+        introSound.volume = 1;
+        const tryIntroSound = () => introSound.play().catch(() => {});
+        tryIntroSound().catch(() => {});
+        const unlockIntroSound = () => {
+          tryIntroSound();
+          window.removeEventListener('pointerdown', unlockIntroSound);
+          window.removeEventListener('keydown', unlockIntroSound);
+        };
+        window.addEventListener('pointerdown', unlockIntroSound);
+        window.addEventListener('keydown', unlockIntroSound);
       }
+      window.setTimeout(finishIntro, 11000);
     }
     const blobToggle = $('identity-open-blob'), blankToggle = $('identity-open-blank');
     try {
