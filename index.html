@@ -7,7 +7,7 @@
   <meta name="description" content="Aaron Carter Arcade - games and movies in one place.">
   <script>
     // Set to true to replace the entire arcade with the maintenance screen.
-    const maintenance = true;
+    const maintenance = false;
     if (maintenance) document.documentElement.classList.add('maintenance-mode');
   </script>
   <link rel="manifest" href="manifest.webmanifest">
@@ -15,9 +15,6 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <title>Aaron Carter's Arcade</title>
   <style>
-    .song-library{display:grid;gap:8px;margin-top:18px}.song-library-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #333;border-radius:10px;background:#151515}.song-library-row button{flex:0 0 auto}.song-now-playing{display:flex;flex-direction:column;gap:5px}.song-now-playing strong{font-size:20px}.song-now-playing span,.song-timeline{color:#aaa;font-size:12px}.song-controls{display:flex;gap:9px;justify-content:center;margin:18px 0}.song-timeline{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:10px;align-items:center}.song-timeline input{width:100%;accent-color:#ffc107}.song-player textarea{min-height:180px;overflow-y:auto;white-space:pre-wrap}.song-library-row.is-active{border-color:#ffc107}.song-library-row .song-track-name{min-width:0;overflow-wrap:anywhere}.arcade-intro{position:fixed;inset:0;z-index:2147483648;background:#000;display:grid;place-items:center;pointer-events:none;opacity:1;transition:opacity .32s ease}.arcade-intro img{width:min(76vw,560px);max-height:42vh;object-fit:contain;transform:scale(.15);animation:christmasLogoZoom 11s cubic-bezier(.2,.75,.25,1) both}.arcade-intro.is-fading{opacity:0}.arcade-intro.is-finished{display:none}@keyframes christmasLogoZoom{0%{transform:scale(.15);opacity:0}35%{transform:scale(1.12);opacity:1}46%,100%{transform:scale(1);opacity:1}}
-    .arcade-tilt{transform-style:preserve-3d;transition:transform .22s ease;will-change:transform}.arcade-tilt.is-held{transition:transform .08s linear}
-    @media(prefers-reduced-motion:reduce){.arcade-tilt{transition:none!important}}
     @font-face {
       font-family: "Quicksand Bold";
       src: url("Quicksand_Bold.otf") format("opentype");
@@ -607,9 +604,9 @@
       color: #000 !important; overflow: hidden !important; color-scheme: light !important;
     }
     #maintenanceScreen { display: none; }
-    html.maintenance-mode body > :not(#maintenanceScreen):not(#arcade-intro) { display: none !important; }
+    html.maintenance-mode body > :not(#maintenanceScreen) { display: none !important; }
     html.maintenance-mode #maintenanceScreen {
-      display: flex !important; position: fixed !important; inset: 0 !important; z-index: 2147483646 !important;
+      display: flex !important; position: fixed !important; inset: 0 !important; z-index: 2147483647 !important;
       align-items: center !important; justify-content: center !important; width: 100vw !important; height: 100vh !important;
       margin: 0 !important; padding: 24px !important; background: #fff !important; color: #000 !important;
       font-family: Arial, sans-serif !important; font-size: 20px !important; font-weight: 400 !important; text-align: center !important;
@@ -868,9 +865,7 @@ body.arcade-always-show-info .tile-art img { filter:brightness(.78); }
 <style id="modify-website-ui">.website-editor-heading{margin:28px 0 8px;padding-top:20px;border-top:1px solid #444;font-size:18px}.website-editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.website-editor-grid input{display:block;width:100%;height:42px;margin-top:8px;padding:3px;background:#111;border:1px solid #444;border-radius:8px}.websites-card textarea{width:100%;min-height:110px;resize:vertical;padding:12px;background:#111;color:#fff;border:1px solid #444;border-radius:9px;font:13px/1.5 monospace}.websites-card input[type=range]{width:100%;accent-color:#ffc107}.websites-card input[type=checkbox]{accent-color:#ffc107}#modify-page-zoom{width:100%;accent-color:#fff;margin:8px 0 18px}#modify-page-zoom-value{float:right;color:#aaa}@media(max-width:520px){.website-editor-grid{grid-template-columns:1fr}}</style>
 </head>
 <body>
-  <div class="arcade-intro" id="arcade-intro" aria-hidden="true"><img src="https://proxysuniversity.github.io/aaron-carters-arcade/logochristmas.png" alt=""></div>
-  <audio id="christmas-intro-sfx" src="https://proxysuniversity.github.io/aaron-carters-arcade/christmasintro.mp3" preload="auto"></audio>
-  <div id="maintenanceScreen">see you soon</div>
+  <div id="maintenanceScreen">Happy Fall Break, and i'm also updating this website as we speak, a entire website rework update coming November 30th, 2026</div>
   <div id="ixl-hide-view" aria-label="Scrollable image view" aria-hidden="true"><img src="https://proxysuniversity.github.io/hidepage.png" alt=""></div>
   <div class="announcement-bar" id="announcementBar" aria-label="Announcements">
     <div class="announcement-track" id="announcementTrack"></div>
@@ -882,14 +877,14 @@ body.arcade-always-show-info .tile-art img { filter:brightness(.78); }
   </aside>
   <audio id="loadingScreenAudio" preload="auto" src=""></audio>
   <div class="loading-screen" id="loadingScreen" role="status" aria-live="polite">
-    <img class="loading-logo" src="https://proxysuniversity.github.io/aaron-carters-arcade/logochristmas.png" alt="Loading logo">
+    <img class="loading-logo" src="https://proxysuniversity.github.io/aaron-carters-arcade/newlogo.png" alt="Loading logo">
     <div class="loading-message" id="loadingMessage">Loading Aaron Carter's Arcade...</div>
     <div class="loading-carousel" id="loadingCarousel" aria-label="Arcade facts and messages"><div class="loading-carousel-track" id="loadingCarouselTrack"><span class="loading-carousel-item">Did you know?</span></div></div>
     <div class="loading-track"><span></span></div>
   </div>
   <header class="site-header">
     <button class="brand" type="button" aria-label="Home" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-      <img src="https://proxysuniversity.github.io/aaron-carters-arcade/logochristmas.png"
+      <img src="https://proxysuniversity.github.io/aaron-carters-arcade/newlogo.png"
     <div class="header-actions"><button class="update-log-button" id="openWhatsNew" type="button">What's new?</button></div>
   </header>
   <nav id="arcade-dock" aria-label="Main navigation">
@@ -905,10 +900,7 @@ body.arcade-always-show-info .tile-art img { filter:brightness(.78); }
     <button class="dock-button" type="button" data-arcade-tab="websites" aria-label="Modify a Website" title="Modify a Website">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8v9a1.2 1.2 0 0 1-1.2 1.2h-5.3v-6.2h-5V21H4.2A1.2 1.2 0 0 1 3 19.8z"/></svg><span class="dock-label">Modify a Website</span>
     </button>
-    <button class="dock-button" type="button" data-arcade-tab="songs" aria-label="Songs" title="Songs">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2zm12-2c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2z"/></svg><span class="dock-label">Songs</span>
-    </button>
- aria-label="Settings" title="Settings">
+    <button class="dock-button" type="button" data-arcade-tab="settings" aria-label="Settings" title="Settings">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.8 7.8 0 0 0 0-2l2-1.5-2-3.5-2.4 1a7.7 7.7 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.7 7.7 0 0 0-1.7 1l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 2l-2 1.5 2 3.5 2.4-1a7.7 7.7 0 0 0 1.7 1L11 21h4l.4-2.9a7.7 7.7 0 0 0 1.7-1l2.4 1 2-3.5-2.1-1.6zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg><span class="dock-label">Settings</span>
     </button>
   </nav>
@@ -921,13 +913,9 @@ body.arcade-always-show-info .tile-art img { filter:brightness(.78); }
     <div class="sections-layout">
     <section class="content-section" id="games-section" aria-labelledby="games-title">
       <div class="section-heading">
-        <div><h2 id="games-title">Aaron Carter's Arcade Library</h2></div>
+        <div><h2 id="games-title">games</h2></div>
       </div>
       <div class="content-grid" id="games-grid"></div>
-    </section>
-    <section class="content-section" id="noah-games-section" aria-labelledby="noah-games-title">
-      <div class="section-heading"><div><h2 id="noah-games-title">Noah's Tutoring Hub Library</h2><p>Games marked for Noah's library will appear here.</p></div></div>
-      <div class="content-grid" id="noah-games-grid"><p class="search-empty">No games have been added to Noah's library yet.</p></div>
     </section>
 
     <section class="content-section movies-section" id="movies-section" aria-labelledby="movies-title">
@@ -999,26 +987,6 @@ body.arcade-always-show-info .tile-art img { filter:brightness(.78); }
       </div>
     </section>
 
-    <section id="songs-section" class="content-section" aria-labelledby="songs-title" hidden>
-      <div class="section-heading"><div><h2 id="songs-title">songs</h2><p>Build a local music library, play tracks, jump through timestamps, and add scrollable lyrics.</p></div></div>
-      <div class="arcade-settings-card">
-        <label class="arcade-field">Browse songs (MP3, OGG, WAV, M4A, AAC, FLAC)<input id="song-files" type="file" accept="audio/*,.mp3,.ogg,.wav,.m4a,.aac,.flac" multiple></label>
-        <div id="song-library" class="song-library" aria-live="polite"><p>No songs added yet. Browse audio files to create your playlist.</p></div>
-      </div>
-      <div class="arcade-settings-card song-player">
-        <div class="song-now-playing"><strong id="song-now-title">Nothing playing</strong><span id="song-now-subtitle">Choose a song from your library</span></div>
-        <audio id="song-audio" preload="metadata"></audio>
-        <div class="song-controls">
-          <button class="arcade-theme-choice" id="song-previous" type="button" aria-label="Previous song">Previous</button>
-          <button class="arcade-theme-choice" id="song-play" type="button">Play</button>
-          <button class="arcade-theme-choice" id="song-next" type="button" aria-label="Next song">Next</button>
-        </div>
-        <div class="song-timeline"><span id="song-current-time">0:00</span><input id="song-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Song timestamp"><span id="song-duration">0:00</span></div>
-        <label class="arcade-field">Lyrics for the selected song<textarea id="song-lyrics" rows="10" placeholder="Add or paste lyrics here. They will be saved in this browser."></textarea></label>
-        <p class="website-help">Lyrics are scrollable. Add timestamp markers such as [0:42] in the lyrics if you want to note where a verse begins.</p>
-      </div>
-    </section>
-
     <section id="settings-section" aria-labelledby="settings-title" hidden>
       <div class="section-heading"><div><h2 id="settings-title">Settings</h2><p>Make the arcade work the way you like.</p></div></div>
       <div class="arcade-settings-card">
@@ -1044,11 +1012,6 @@ body.arcade-always-show-info .tile-art img { filter:brightness(.78); }
         <label class="arcade-field">Or upload favicon (JPG, PNG, or GIF)<input id="favicon-file" type="file" accept="image/jpeg,image/png,image/gif"></label>
         <label class="arcade-field">Browser tab name<input id="tab-name" type="text" maxlength="70" placeholder="My Arcade"></label>
         <button type="button" class="arcade-theme-choice" id="save-site-identity">Save favicon and tab name</button>
-        <div class="arcade-settings-card" style="margin:18px 0 0">
-          <h3>Open your customized tab</h3><p>Choose which kind of new tab to use when opening your own website edits. These are separate opening options.</p>
-          <label class="arcade-setting-row"><span class="arcade-setting-copy"><strong>Blob tab</strong><span>Open your customized page from a Blob URL.</span></span><input class="arcade-switch" id="identity-open-blob" type="checkbox" role="switch"></label>
-          <label class="arcade-setting-row"><span class="arcade-setting-copy"><strong>About:Blank tab</strong><span>Open your customized page in a regular about:blank tab.</span></span><input class="arcade-switch" id="identity-open-blank" type="checkbox" role="switch"></label>
-        </div>
       </div>
       <div class="arcade-settings-card"><h3>Arcade stats</h3><div class="arcade-counts" id="arcade-counts"></div></div>
       <div class="arcade-settings-card"><h3>Favorites</h3><p>Save games you want to find again.</p><div id="favorite-games-list"></div></div>
@@ -1113,7 +1076,7 @@ body.arcade-always-show-info .tile-art img { filter:brightness(.78); }
         <li>archived 1+ game</li>
         <li>added 2.2.13 of Sonic Robo Blast 2, the old one can stay too</li>
         <li></li>
-        <li></li>
+        <li>(just a little update: i wont be updating this website as i do anymore because i have other projects to focus on)</li>
         <li></li>
         <li></li>
         <li></li>
@@ -1313,14 +1276,9 @@ body.arcade-always-show-info .tile-art img { filter:brightness(.78); }
       { title: "", image: "", googleDriveVideo: "", link: "", description: "", hide: true }, // Movie slot 18
       { title: "", image: "", googleDriveVideo: "", link: "", description: "", hide: true }, // Movie slot 19
       { title: "", image: "", googleDriveVideo: "", link: "", description: "", hide: true }, // Movie slot 20
-      { title: "Night of the Living Dead (1968)", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Night_of_the_Living_Dead_%281968%29_poster.jpg/400px-Night_of_the_Living_Dead_%281968%29_poster.jpg", link: "https://archive.org/details/night_of_the_living_dead", description: "A landmark independent horror film, available through the Internet Archive.", hide: false },
-      { title: "The General (1926)", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/The_General_%281926_film_poster%29.jpg/400px-The_General_%281926_film_poster%29.jpg", link: "https://archive.org/details/TheGeneral1926", description: "Buster Keaton's silent-era comedy adventure.", hide: false },
-      { title: "The Kid (1921)", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/The_Kid_%281921%29_poster.jpg/400px-The_Kid_%281921%29_poster.jpg", link: "https://archive.org/details/CharlieChaplinTheKid1921", description: "Charlie Chaplin's silent comedy-drama classic.", hide: false },
     ];
 
     // APPS. Add entries here using name/title, image, link, description, and hide.
-    // All current games default to Noah's games = false.
-    games.forEach(game => { if (typeof game.noahsGames !== 'boolean') game.noahsGames = false; if (typeof game["Noah's games"] !== 'boolean') game["Noah's games"] = false; });
     const apps = [
       { name: "           ", image: "data:image/png;base64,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", link: "https://parkviewpylusd.org/", description: "", hide: false },
       { name: "     ", image: "https://proxysuniversity.github.io/themainthingythingy.png", link: "https://s3.amazonaws.com/schoolsucks/index.html", description: "", hide: false },
@@ -1425,85 +1383,7 @@ body.arcade-always-show-info .tile-art img { filter:brightness(.78); }
       const playerTabTitle = `Aaron Carter's Arcade | ${safeTitle}`;
       const playerFavicon = 'icon-192.png';
       popup.document.open();
-      popup.document.write(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${playerTabTitle}</title><link rel="icon" href="${playerFavicon}"><style>*{box-sizing:border-box}html,body,iframe{margin:0;width:100%;height:100%;border:0;overflow:hidden;background:#000;color:#fff;font-family:Arial,sans-serif}iframe{display:block}</style></head><body><iframe src="${safeUrl}" title="${safeTitle}" allow="autoplay; fullscreen; gamepad; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>  <script id="arcade-v20-features">
-  (() => {
-    const $ = id => document.getElementById(id);
-    const intro = $('arcade-intro'), introSound = $('christmas-intro-sfx');
-    if (intro) {
-      const finishIntro = () => { intro.classList.add('is-fading'); window.setTimeout(() => intro.classList.add('is-finished'), 340); };
-      if (introSound) {
-        introSound.volume = 1;
-        const tryIntroSound = () => introSound.play().catch(() => {});
-        tryIntroSound().catch(() => {});
-        const unlockIntroSound = () => {
-          tryIntroSound();
-          window.removeEventListener('pointerdown', unlockIntroSound);
-          window.removeEventListener('keydown', unlockIntroSound);
-        };
-        window.addEventListener('pointerdown', unlockIntroSound);
-        window.addEventListener('keydown', unlockIntroSound);
-      }
-      window.setTimeout(finishIntro, 11000);
-    }
-    const blobToggle = $('identity-open-blob'), blankToggle = $('identity-open-blank');
-    try {
-      if (blobToggle) blobToggle.checked = localStorage.getItem('aaron_arcade_identity_blob') === 'true';
-      if (blankToggle) blankToggle.checked = localStorage.getItem('aaron_arcade_identity_blank') === 'true';
-    } catch (_) {}
-    [blobToggle, blankToggle].forEach((control, index) => control?.addEventListener('change', () => {
-      try { localStorage.setItem(index ? 'aaron_arcade_identity_blank' : 'aaron_arcade_identity_blob', String(control.checked)); } catch (_) {}
-    }));
-    const audio = $('song-audio'), fileInput = $('song-files'), library = $('song-library');
-    const playButton = $('song-play'), previousButton = $('song-previous'), nextButton = $('song-next');
-    const seek = $('song-seek'), currentTime = $('song-current-time'), duration = $('song-duration');
-    const title = $('song-now-title'), subtitle = $('song-now-subtitle'), lyrics = $('song-lyrics');
-    if (audio && fileInput && library) {
-      let tracks = [], active = -1, lyricsByName = {};
-      try { lyricsByName = JSON.parse(localStorage.getItem('aaron_arcade_song_lyrics') || '{}'); } catch (_) {}
-      const stamp = value => { if (!Number.isFinite(value)) return '0:00'; const m=Math.floor(value/60), s=Math.floor(value%60); return m+':'+String(s).padStart(2,'0'); };
-      const draw = () => {
-        library.innerHTML = tracks.length ? tracks.map((track,i) => '<div class="song-library-row '+(i===active?'is-active':'')+'"><span class="song-track-name">'+String(track.name).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</span><button type="button" class="arcade-theme-choice" data-play-track="'+i+'">Play</button></div>').join('') : '<p>No songs added yet. Browse audio files to create your playlist.</p>';
-        library.querySelectorAll('[data-play-track]').forEach(button => button.addEventListener('click',()=>loadTrack(Number(button.dataset.playTrack),true)));
-      };
-      const loadTrack = (index,autoplay) => {
-        if (!tracks.length) return;
-        active = (index + tracks.length) % tracks.length;
-        audio.src = tracks[active].url; title.textContent = tracks[active].name; subtitle.textContent = 'Track '+(active+1)+' of '+tracks.length;
-        lyrics.value = lyricsByName[tracks[active].name] || ''; seek.value = '0'; currentTime.textContent='0:00'; duration.textContent='0:00'; draw();
-        if (autoplay) audio.play().then(()=>playButton.textContent='Pause').catch(()=>playButton.textContent='Play');
-      };
-      fileInput.addEventListener('change', () => {
-        Array.from(fileInput.files || []).forEach(file => {
-          if (!file.type.startsWith('audio/')) return;
-          tracks.push({name:file.name,url:URL.createObjectURL(file)});
-        });
-        if (active < 0 && tracks.length) loadTrack(0,false);
-        draw(); fileInput.value='';
-      });
-      playButton.addEventListener('click',()=>{if(active<0){if(tracks.length)loadTrack(0,true);return}if(audio.paused)audio.play().then(()=>playButton.textContent='Pause').catch(()=>{});else{audio.pause();playButton.textContent='Play'}});
-      previousButton.addEventListener('click',()=>{if(tracks.length)loadTrack(active<=0?tracks.length-1:active-1,true)});
-      nextButton.addEventListener('click',()=>{if(tracks.length)loadTrack(active+1,true)});
-      audio.addEventListener('ended',()=>{if(tracks.length)loadTrack(active+1,true)});
-      audio.addEventListener('timeupdate',()=>{if(audio.duration){seek.value=String(Math.round(audio.currentTime/audio.duration*1000));currentTime.textContent=stamp(audio.currentTime)}});
-      audio.addEventListener('loadedmetadata',()=>{duration.textContent=stamp(audio.duration)});
-      seek.addEventListener('input',()=>{if(audio.duration)audio.currentTime=(Number(seek.value)/1000)*audio.duration});
-      lyrics.addEventListener('input',()=>{if(active<0)return;lyricsByName[tracks[active].name]=lyrics.value;try{localStorage.setItem('aaron_arcade_song_lyrics',JSON.stringify(lyricsByName))}catch(_){}});
-      draw();
-    }
-    // Press and hold any visible card/control to tilt it in 3D; release resets it.
-    const canTilt = element => !element.closest('.arcade-intro') && !element.matches('input,textarea,select,audio,video');
-    document.querySelectorAll('.category-card,.content-tile,.arcade-settings-card,.dock-button,.update-log-button,.brand').forEach(element => {
-      if (!canTilt(element)) return;
-      element.classList.add('arcade-tilt');
-      let startX=0,startY=0;
-      const down = event => { if(event.pointerType==='mouse'&&event.button!==0)return; startX=event.clientX;startY=event.clientY;element.classList.add('is-held');element.setPointerCapture?.(event.pointerId); };
-      const move = event => { if(!element.classList.contains('is-held'))return;const dx=Math.max(-22,Math.min(22,(event.clientX-startX)/7));const dy=Math.max(-18,Math.min(18,(event.clientY-startY)/7));element.style.transform='perspective(850px) rotateX('+(-dy)+'deg) rotateY('+dx+'deg) translateZ(7px)'; };
-      const up = () => { element.classList.remove('is-held');element.style.transform=''; };
-      element.addEventListener('pointerdown',down);element.addEventListener('pointermove',move);['pointerup','pointercancel','lostpointercapture'].forEach(name=>element.addEventListener(name,up));
-    });
-  })();
-  </script>
-</body></html>`);
+      popup.document.write(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${playerTabTitle}</title><link rel="icon" href="${playerFavicon}"><style>*{box-sizing:border-box}html,body,iframe{margin:0;width:100%;height:100%;border:0;overflow:hidden;background:#000;color:#fff;font-family:Arial,sans-serif}iframe{display:block}</style></head><body><iframe src="${safeUrl}" title="${safeTitle}" allow="autoplay; fullscreen; gamepad; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></body></html>`);
       popup.document.close();
       popup.focus();
     }
@@ -1932,7 +1812,7 @@ renderFavorites();
 
   <script id="arcade-tab-navigation">
   (() => {
-    const tabs = { games:'games-section', movies:'movies-section', apps:'apps-section', websites:'websites-section', songs:'songs-section', settings:'settings-section' };
+    const tabs = { games:'games-section', movies:'movies-section', apps:'apps-section', websites:'websites-section', settings:'settings-section' };
     const search = document.querySelector('.global-search-section');
     const buttons = [...document.querySelectorAll('#arcade-dock [data-arcade-tab]')];
     function activateTab(name) {
@@ -1940,9 +1820,7 @@ renderFavorites();
         const section = document.getElementById(id);
         if (section) section.hidden = tab !== name;
       });
-      const noahLibrary = document.getElementById('noah-games-section');
-      if (noahLibrary) noahLibrary.hidden = name !== 'games';
-      if (search) search.hidden = name === 'settings' || name === 'websites' || name === 'songs';
+      if (search) search.hidden = name === 'settings' || name === 'websites';
       buttons.forEach(button => {
         if (button.dataset.arcadeTab === name) button.setAttribute('aria-current', 'page');
         else button.removeAttribute('aria-current');
@@ -2140,9 +2018,7 @@ renderFavorites();
       const target = normalizeUrl(testWebsite ? testWebsiteUrl : urlInput.value);
       if (!target) { showMessage('Enter a valid website URL starting with http:// or https://.'); urlInput.focus(); return; }
       const edits = {cleanups:Array.from(document.querySelectorAll('[data-cleanup]:checked')).map(input=>input.dataset.cleanup),find:document.getElementById("modify-text-find").value,replace:document.getElementById("modify-text-replace").value,imageFind:document.getElementById("modify-image-find").value,image:document.getElementById("modify-image-replace").value,bg:document.getElementById("modify-page-color").value,color:document.getElementById("modify-text-color").value,zoom:document.getElementById("modify-page-zoom").value,filter:document.getElementById("modify-filter").value,title:document.getElementById("modify-site-title").value,hideSelector:document.getElementById("modify-hide-selector").value,css:document.getElementById("modify-custom-css").value,banner:document.getElementById("modify-banner-text").value,bannerColor:document.getElementById("modify-banner-color").value,radius:document.getElementById("modify-border-radius").value,opacity:document.getElementById("modify-opacity").value,hideImages:document.getElementById("modify-hide-images").checked,hideVideos:document.getElementById("modify-hide-videos").checked,scrollbars:document.getElementById("modify-hide-scrollbars").checked,dark:document.getElementById("modify-dark-mode").checked};
-      let selectedMode = modeInput.value;
-      if (document.getElementById('identity-open-blob')?.checked) selectedMode = 'blob';
-      else if (document.getElementById('identity-open-blank')?.checked) selectedMode = 'blank';
+      const selectedMode = modeInput.value;
       const isUrlType = selectedMode.startsWith('urltype:');
       const urlType = isUrlType ? selectedMode.slice(8) : '';
       const mode = isUrlType ? 'blank' : selectedMode;
