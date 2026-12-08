@@ -7,7 +7,7 @@
   <meta name="description" content="Aaron Carter Arcade - games and movies in one place.">
   <script>
     // Set to true to replace the entire arcade with the maintenance screen.
-    const maintenance = false;
+    const maintenance = true;
     if (maintenance) document.documentElement.classList.add('maintenance-mode');
   </script>
   <link rel="manifest" href="manifest.webmanifest">
@@ -604,10 +604,16 @@
       color: #000 !important; overflow: hidden !important; color-scheme: light !important;
     }
     #maintenanceScreen { display: none; }
+    .maintenance-roadmap { width: min(820px, 100%); max-height: 100%; overflow-y: auto; margin: auto; padding: 36px 24px; box-sizing: border-box; text-align: left; font-family: Arial, sans-serif; }
+    .maintenance-roadmap h1 { margin: 0 0 8px; font-size: clamp(27px, 5vw, 40px); line-height: 1.15; }
+    .maintenance-roadmap .maintenance-subtitle { margin: 0 0 22px; color: #555; font-size: 17px; }
+    .maintenance-roadmap ul { margin: 0; padding-left: 23px; }
+    .maintenance-roadmap li { margin: 0 0 15px; font-size: 16px; line-height: 1.55; }
+    .maintenance-roadmap code { padding: 2px 5px; background: #eee; border-radius: 4px; font-family: monospace !important; }
     html.maintenance-mode body > :not(#maintenanceScreen) { display: none !important; }
     html.maintenance-mode #maintenanceScreen {
       display: flex !important; position: fixed !important; inset: 0 !important; z-index: 2147483647 !important;
-      align-items: center !important; justify-content: center !important; width: 100vw !important; height: 100vh !important;
+      align-items: flex-start !important; justify-content: center !important; width: 100vw !important; height: 100vh !important; overflow-y: auto !important;
       margin: 0 !important; padding: 24px !important; background: #fff !important; color: #000 !important;
       font-family: Arial, sans-serif !important; font-size: 20px !important; font-weight: 400 !important; text-align: center !important;
     }
@@ -865,7 +871,20 @@ body.arcade-always-show-info .tile-art img { filter:brightness(.78); }
 <style id="modify-website-ui">.website-editor-heading{margin:28px 0 8px;padding-top:20px;border-top:1px solid #444;font-size:18px}.website-editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.website-editor-grid input{display:block;width:100%;height:42px;margin-top:8px;padding:3px;background:#111;border:1px solid #444;border-radius:8px}.websites-card textarea{width:100%;min-height:110px;resize:vertical;padding:12px;background:#111;color:#fff;border:1px solid #444;border-radius:9px;font:13px/1.5 monospace}.websites-card input[type=range]{width:100%;accent-color:#ffc107}.websites-card input[type=checkbox]{accent-color:#ffc107}#modify-page-zoom{width:100%;accent-color:#fff;margin:8px 0 18px}#modify-page-zoom-value{float:right;color:#aaa}@media(max-width:520px){.website-editor-grid{grid-template-columns:1fr}}</style>
 </head>
 <body>
-  <div id="maintenanceScreen">Happy Fall Break, and i'm also updating this website as we speak, a entire website rework update coming November 30th, 2026</div>
+  <div id="maintenanceScreen">
+    <main class="maintenance-roadmap">
+      <h1>Aaron Carter's Arcade v2.0</h1>
+      <p class="maintenance-subtitle">What it will have</p>
+      <ul>
+        <li><strong>Website settings:</strong> Rename the site tab and change its favicon using an image URL, drag-and-drop, or a file picker.</li>
+        <li><strong>Tab editing:</strong> Separate options to open your edited website in an About:Blank tab or a Blob tab.</li>
+        <li><strong>Songs:</strong> Browse and listen to songs, pause and resume, skip to the previous or next song, seek to timestamps, and scroll through lyrics.</li>
+        <li><strong>3D element effects:</strong> Website elements can sway and rotate in 3D when you hold them.</li>
+        <li><strong>Game libraries:</strong> Add games from the Aaron Carter's Arcade Library and Noah's Tutoring Hub Library to the arcade.</li>
+        <li><strong>Noah's games field:</strong> Every game will have a <code>Noah's games</code> field. All games will be set to <code>false</code> for now.</li>
+      </ul>
+    </main>
+  </div>
   <div id="ixl-hide-view" aria-label="Scrollable image view" aria-hidden="true"><img src="https://proxysuniversity.github.io/hidepage.png" alt=""></div>
   <div class="announcement-bar" id="announcementBar" aria-label="Announcements">
     <div class="announcement-track" id="announcementTrack"></div>
