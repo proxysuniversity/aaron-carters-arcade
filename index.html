@@ -7,7 +7,7 @@
   <meta name="description" content="Aaron Carter Arcade - games and movies in one place.">
   <script>
     // Set to true to replace the entire arcade with the maintenance screen.
-    const maintenance = true;
+    const maintenance = false;
     if (maintenance) document.documentElement.classList.add('maintenance-mode');
   </script>
   <link rel="manifest" href="manifest.webmanifest">
@@ -604,16 +604,10 @@
       color: #000 !important; overflow: hidden !important; color-scheme: light !important;
     }
     #maintenanceScreen { display: none; }
-    .maintenance-roadmap { width: min(820px, 100%); max-height: 100%; overflow-y: auto; margin: auto; padding: 36px 24px; box-sizing: border-box; text-align: left; font-family: Arial, sans-serif; }
-    .maintenance-roadmap h1 { margin: 0 0 8px; font-size: clamp(27px, 5vw, 40px); line-height: 1.15; }
-    .maintenance-roadmap .maintenance-subtitle { margin: 0 0 22px; color: #555; font-size: 17px; }
-    .maintenance-roadmap ul { margin: 0; padding-left: 23px; }
-    .maintenance-roadmap li { margin: 0 0 15px; font-size: 16px; line-height: 1.55; }
-    .maintenance-roadmap code { padding: 2px 5px; background: #eee; border-radius: 4px; font-family: monospace !important; }
     html.maintenance-mode body > :not(#maintenanceScreen) { display: none !important; }
     html.maintenance-mode #maintenanceScreen {
       display: flex !important; position: fixed !important; inset: 0 !important; z-index: 2147483647 !important;
-      align-items: flex-start !important; justify-content: center !important; width: 100vw !important; height: 100vh !important; overflow-y: auto !important;
+      align-items: center !important; justify-content: center !important; width: 100vw !important; height: 100vh !important;
       margin: 0 !important; padding: 24px !important; background: #fff !important; color: #000 !important;
       font-family: Arial, sans-serif !important; font-size: 20px !important; font-weight: 400 !important; text-align: center !important;
     }
@@ -868,29 +862,10 @@ body.arcade-always-show-info .tile-art img { filter:brightness(.78); }
     .website-open-button:hover { background:#ddd; }
     .website-help { margin:14px 0 0; color:#aaa; font-size:12px; line-height:1.6; }
 </style>
-<style id="modify-website-ui">
-.favicon-drop-zone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:104px;margin:10px 0 18px;padding:18px;border:2px dashed #666;border-radius:10px;background:#101010;color:#fff;text-align:center;cursor:pointer;transition:border-color .18s ease,background .18s ease}
-.favicon-drop-zone span{color:#aaa;font-size:12px}
-.favicon-drop-zone input{display:none}
-.favicon-drop-zone:focus,.favicon-drop-zone.is-dragover{outline:none;border-color:#fff;background:#202020}
-.favicon-drop-zone.is-dragover{border-style:solid}
-.website-editor-heading.website-editor-heading{margin:28px 0 8px;padding-top:20px;border-top:1px solid #444;font-size:18px}.website-editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.website-editor-grid input{display:block;width:100%;height:42px;margin-top:8px;padding:3px;background:#111;border:1px solid #444;border-radius:8px}.websites-card textarea{width:100%;min-height:110px;resize:vertical;padding:12px;background:#111;color:#fff;border:1px solid #444;border-radius:9px;font:13px/1.5 monospace}.websites-card input[type=range]{width:100%;accent-color:#ffc107}.websites-card input[type=checkbox]{accent-color:#ffc107}#modify-page-zoom{width:100%;accent-color:#fff;margin:8px 0 18px}#modify-page-zoom-value{float:right;color:#aaa}@media(max-width:520px){.website-editor-grid{grid-template-columns:1fr}}</style>
+<style id="modify-website-ui">.website-editor-heading{margin:28px 0 8px;padding-top:20px;border-top:1px solid #444;font-size:18px}.website-editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.website-editor-grid input{display:block;width:100%;height:42px;margin-top:8px;padding:3px;background:#111;border:1px solid #444;border-radius:8px}.websites-card textarea{width:100%;min-height:110px;resize:vertical;padding:12px;background:#111;color:#fff;border:1px solid #444;border-radius:9px;font:13px/1.5 monospace}.websites-card input[type=range]{width:100%;accent-color:#ffc107}.websites-card input[type=checkbox]{accent-color:#ffc107}#modify-page-zoom{width:100%;accent-color:#fff;margin:8px 0 18px}#modify-page-zoom-value{float:right;color:#aaa}@media(max-width:520px){.website-editor-grid{grid-template-columns:1fr}}</style>
 </head>
 <body>
-  <div id="maintenanceScreen">
-    <main class="maintenance-roadmap">
-      <h1>Aaron Carter's Arcade v2.0</h1>
-      <p class="maintenance-subtitle">What it will have</p>
-      <ul>
-        <li><strong>Website settings:</strong> Rename the site tab and change its favicon using an image URL, drag-and-drop, or a file picker.</li>
-        <li><strong>Tab editing:</strong> Separate options to open your edited website in an About:Blank tab or a Blob tab.</li>
-        <li><strong>Songs:</strong> Browse and listen to songs, pause and resume, skip to the previous or next song, seek to timestamps, and scroll through lyrics.</li>
-        <li><strong>3D element effects:</strong> Website elements can sway and rotate in 3D when you hold them.</li>
-        <li><strong>Game libraries:</strong> Add games from the Aaron Carter's Arcade Library and Noah's Tutoring Hub Library to the arcade.</li>
-        <li><strong>Noah's games field:</strong> Every game will have a <code>Noah's games</code> field. All games will be set to <code>false</code> for now.</li>
-      </ul>
-    </main>
-  </div>
+  <div id="maintenanceScreen">Happy Fall Break, and i'm also updating this website as we speak, a entire website rework update coming November 30th, 2026</div>
   <div id="ixl-hide-view" aria-label="Scrollable image view" aria-hidden="true"><img src="https://proxysuniversity.github.io/hidepage.png" alt=""></div>
   <div class="announcement-bar" id="announcementBar" aria-label="Announcements">
     <div class="announcement-track" id="announcementTrack"></div>
@@ -979,7 +954,6 @@ body.arcade-always-show-info .tile-art img { filter:brightness(.78); }
             <option value="urltype:ipv6">IPv6 address</option>
           </optgroup>
         </select>
-        <label class="arcade-setting-row" for="website-open-in-blank"><span class="arcade-setting-copy"><strong>Open my tab edits in an About:Blank tab</strong><span>When checked, edited websites open in an About:Blank tab instead of Blob Tab.</span></span><input id="website-open-in-blank" type="checkbox"></label>
         <p class="website-help" id="website-mode-help">Accepted formats: example.com, www.example.com, https://example.com, http://example.com, and //example.com.</p>
         <p class="website-help">Failure About:Blank Disguise — open it in an about:blank tab with the tab name "No Active Tab".</p>
         <label class="arcade-setting-row" for="website-test-mode"><span class="arcade-setting-copy"><strong>Test Website</strong><span>Open the built-in testing website instead of the URL above.</span></span><input id="website-test-mode" type="checkbox"></label>
@@ -1035,11 +1009,7 @@ body.arcade-always-show-info .tile-art img { filter:brightness(.78); }
         <label class="arcade-field">Font style<select id="font-mode"><option value="site">Website font</option><option value="browser">Browser default font</option><option value="upload">Uploaded font</option></select></label>
         <label class="arcade-field">Upload font file (WOFF, WOFF2, TTF, or OTF)<input id="font-file" type="file" accept=".woff,.woff2,.ttf,.otf,font/woff,font/woff2,font/ttf,font/otf"></label>
         <label class="arcade-field">Favicon image URL<input id="favicon-url" type="url" placeholder="https://example.com/icon.png"></label>
-        <div class="favicon-drop-zone" id="favicon-drop-zone" role="button" tabindex="0" aria-label="Drop an image here or choose a favicon file">
-          <strong>Drag and drop a favicon image here</strong>
-          <span>or click to browse JPG, PNG, or GIF files</span>
-          <input id="favicon-file" type="file" accept="image/jpeg,image/png,image/gif" aria-label="Choose favicon image">
-        </div>
+        <label class="arcade-field">Or upload favicon (JPG, PNG, or GIF)<input id="favicon-file" type="file" accept="image/jpeg,image/png,image/gif"></label>
         <label class="arcade-field">Browser tab name<input id="tab-name" type="text" maxlength="70" placeholder="My Arcade"></label>
         <button type="button" class="arcade-theme-choice" id="save-site-identity">Save favicon and tab name</button>
       </div>
@@ -1096,21 +1066,21 @@ body.arcade-always-show-info .tile-art img { filter:brightness(.78); }
   </section>
   <div class="whats-new-modal" id="whatsNewModal" role="dialog" aria-modal="true" aria-labelledby="whatsNewTitle">
     <div class="whats-new-panel">
-      <div class="whats-new-top"><h2 id="whatsNewTitle">what's new? [November, 22-December, 7 2026], (sonic the hedgehog lovers update!), ("Sonic Lovers", update!)</h2><button class="whats-new-close" id="closeWhatsNew" type="button">Close</button></div>
+      <div class="whats-new-top"><h2 id="whatsNewTitle">what's new? [December 10, 2026], (time to go?)</h2><button class="whats-new-close" id="closeWhatsNew" type="button">Close</button></div>
       <ul>
         <li></li>
+        <li>i'm making a new and better proxy with Games, Apps, Movies, Chatrooms, Songs and so much more so when it comes out Aaron Carter's Arcade will stop being updated</li>
+        <li>when it comes out You will still be able to use Aaron Carter's Arcade</li>
+        <li></li>
+        <li>(this website might be updated but it depends but in the meantime...)</li>
         <li></li>
         <li></li>
         <li></li>
-        <li>added 11+ games</li>
-        <li>archived 1+ game</li>
-        <li>added 2.2.13 of Sonic Robo Blast 2, the old one can stay too</li>
-        <li></li>
-        <li>(just a little update: i wont be updating this website as i do anymore because i have other projects to focus on, happy fortnite infinite)</li>
         <li></li>
         <li></li>
         <li></li>
-        <li>(note: just an appetizer for the rework update, search up "Sonic" and find out, also i added some off-topic games as well, and YES i'm glazing sonic)</li>
+        <li></li>
+        <li></li>
         <li></li>
         <li></li>
         <li></li>
@@ -1927,38 +1897,8 @@ renderFavorites();
     $('font-file').addEventListener('change',()=>{const file=$('font-file').files[0];if(!file)return;if(!/\.(woff2?|ttf|otf)$/i.test(file.name)){alert('Choose a WOFF, WOFF2, TTF, or OTF font.');return}const reader=new FileReader();reader.onload=()=>{store('font_data',String(reader.result));let style=$('uploaded-font-style');if(!style){style=document.createElement('style');style.id='uploaded-font-style';document.head.appendChild(style)}style.textContent='@font-face{font-family:ArcadeUploadedFont;src:url("'+reader.result+'")}';fontMode.value='upload';store('font_mode','upload');applyFont()};reader.readAsDataURL(file)});
     if(load('font_data')){let st=document.createElement('style');st.id='uploaded-font-style';st.textContent='@font-face{font-family:ArcadeUploadedFont;src:url("'+load('font_data')+'")}';document.head.appendChild(st)}
     $('favicon-url').value=load('favicon_url');$('tab-name').value=load('tab_name');
-    const faviconInput=$('favicon-file'),faviconDropZone=$('favicon-drop-zone');
-    function applyFaviconFile(file){
-      if(!file)return;
-      readImage(file,data=>{
-        store('favicon',data);store('favicon_url','');
-        $('favicon-url').value='';
-        applyIdentity();
-      });
-    }
-    faviconInput.addEventListener('change',()=>applyFaviconFile(faviconInput.files[0]));
-    if(faviconDropZone){
-      faviconDropZone.addEventListener('click',()=>faviconInput.click());
-      faviconDropZone.addEventListener('keydown',event=>{
-        if(event.key==='Enter'||event.key===' '){event.preventDefault();faviconInput.click()}
-      });
-      ['dragenter','dragover'].forEach(type=>faviconDropZone.addEventListener(type,event=>{
-        event.preventDefault();event.stopPropagation();faviconDropZone.classList.add('is-dragover');
-      }));
-      ['dragleave','dragend'].forEach(type=>faviconDropZone.addEventListener(type,event=>{
-        event.preventDefault();event.stopPropagation();faviconDropZone.classList.remove('is-dragover');
-      }));
-      faviconDropZone.addEventListener('drop',event=>{
-        event.preventDefault();event.stopPropagation();faviconDropZone.classList.remove('is-dragover');
-        const file=event.dataTransfer&&event.dataTransfer.files&&event.dataTransfer.files[0];
-        applyFaviconFile(file);
-      });
-    }
-    $('save-site-identity').addEventListener('click',()=>{
-      const url=$('favicon-url').value.trim();
-      if(url){store('favicon',url);store('favicon_url',url)}
-      const name=$('tab-name').value.trim();store('tab_name',name);applyIdentity();
-    });
+    $('favicon-file').addEventListener('change',()=>readImage($('favicon-file').files[0],data=>{store('favicon',data);store('favicon_url','');applyIdentity()}));
+    $('save-site-identity').addEventListener('click',()=>{const url=$('favicon-url').value.trim();if(url){store('favicon',url);store('favicon_url',url)}const name=$('tab-name').value.trim();store('tab_name',name);applyIdentity()});
     function deleteArcadeEditorDatabase(){
       return new Promise(resolve=>{
         if(!('indexedDB' in window)){resolve();return}
@@ -2078,7 +2018,7 @@ renderFavorites();
       const target = normalizeUrl(testWebsite ? testWebsiteUrl : urlInput.value);
       if (!target) { showMessage('Enter a valid website URL starting with http:// or https://.'); urlInput.focus(); return; }
       const edits = {cleanups:Array.from(document.querySelectorAll('[data-cleanup]:checked')).map(input=>input.dataset.cleanup),find:document.getElementById("modify-text-find").value,replace:document.getElementById("modify-text-replace").value,imageFind:document.getElementById("modify-image-find").value,image:document.getElementById("modify-image-replace").value,bg:document.getElementById("modify-page-color").value,color:document.getElementById("modify-text-color").value,zoom:document.getElementById("modify-page-zoom").value,filter:document.getElementById("modify-filter").value,title:document.getElementById("modify-site-title").value,hideSelector:document.getElementById("modify-hide-selector").value,css:document.getElementById("modify-custom-css").value,banner:document.getElementById("modify-banner-text").value,bannerColor:document.getElementById("modify-banner-color").value,radius:document.getElementById("modify-border-radius").value,opacity:document.getElementById("modify-opacity").value,hideImages:document.getElementById("modify-hide-images").checked,hideVideos:document.getElementById("modify-hide-videos").checked,scrollbars:document.getElementById("modify-hide-scrollbars").checked,dark:document.getElementById("modify-dark-mode").checked};
-      const selectedMode = document.getElementById('website-open-in-blank').checked ? 'blank' : modeInput.value;
+      const selectedMode = modeInput.value;
       const isUrlType = selectedMode.startsWith('urltype:');
       const urlType = isUrlType ? selectedMode.slice(8) : '';
       const mode = isUrlType ? 'blank' : selectedMode;
